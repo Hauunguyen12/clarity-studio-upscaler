@@ -162,14 +162,19 @@
       contain: layout style;
     }
     .sidebar-top {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      overflow-y: auto;
-      padding-right: 2px;
+      gap: 12px;
+      min-height: 0;
+      overflow: visible;
     }
-    .sidebar-top::-webkit-scrollbar { width: 4px; }
-    .sidebar-top::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+    .dropzone-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 110px;
+    }
 
     .sidebar-bottom {
       flex-shrink: 0;
@@ -319,9 +324,15 @@
 
     /* Compact Dropzone */
     .dropzone {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       border: 1.5px dashed rgba(255,255,255,0.16);
       border-radius: 10px;
-      padding: 11px 10px;
+      padding: 14px 12px;
       text-align: center;
       cursor: pointer;
       background: var(--bg);
@@ -685,22 +696,23 @@
             </div>
           </div>
 
-          <div>
-            <div class="section-label">2. Video nguồn</div>
+          <div class="dropzone-wrap">
+            <div class="section-label">2. Chọn video của bạn</div>
             <div id="dropzone" class="dropzone">
               <input id="fileInput" type="file" accept="video/*" class="hidden" />
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted); margin-bottom:2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               <div class="filename" id="fileNameLabel">Bấm để chọn hoặc kéo thả video</div>
               <p>MP4, MOV, MKV • Tự giữ khung dọc/ngang &amp; âm thanh</p>
             </div>
             <div id="videoMeta" class="meta-bar hidden"></div>
           </div>
 
-          <div class="compact-row" data-tip="Mẹo: Video tải từ AI (Seedance, Dreamina...) nên chọn Chuẩn 30 hình/giây để giảm 50% chi phí mà vẫn mượt.">
+          <div class="compact-row" data-tip="Mẹo: Video tải từ AI (Seedance, Dreamina...) nên chọn Chuẩn 30 hình/s để giảm 50% chi phí mà vẫn mượt.">
             <div>
-              <label for="fpsSelect">Độ mượt chuyển động</label>
+              <label for="fpsSelect">Độ mượt hình ảnh</label>
               <select id="fpsSelect">
-                <option value="30" selected>Chuẩn 30 hình/giây (Rẻ hơn 50%)</option>
-                <option value="original">Giữ nguyên độ mượt gốc (60 hình/giây)</option>
+                <option value="30" selected>30 hình/s (Rẻ hơn 50%)</option>
+                <option value="original">60 hình/s (Giữ nguyên gốc)</option>
               </select>
             </div>
             <label class="checkbox-pill" style="margin-bottom:0;">
