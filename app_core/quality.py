@@ -90,3 +90,24 @@ def evaluate_quality(original_path: Path, upscaled_path: Path) -> dict:
         "ssim": round(avg_ssim, 3),
         "sharpness_gain_pct": round(gain_pct, 1),
     }
+
+
+def analyze_input_sharpness(video_path: Path) -> dict:
+    """Inspect 3 sampled frames to auto-route crisp videos to fast_gan and blurry ones to seedvr2."""
+    frames = _sample_frames(video_path, num_samples=3)
+    if not frames:
+        return {"laplacian": 0.0, "recommended_engine": "fast_gan", "reason": "default"}
+
+    scores = [_laplacian_sharpness(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)) for f in frames]
+    avg_lap = float(np.mean(scores))
+    if avg_lap < 95.0:
+        return {
+            "laplacian": round(avg_lap, 1),
+            "recommended_engine": "seedvr2",
+            "reason": f"Video gốc mờ (độ nét {avg_lap:.0f} < 95) → chọn Pro SeedVR2",
+        }
+    return {
+        "laplacian": round(avg_lap, 1),
+        "recommended_engine": "fast_gan",
+        "reason": f"Video gốc rõ (độ nét {avg_lap:.0f} ≥ 95) → chọn Siêu tốc AI song song",
+    }

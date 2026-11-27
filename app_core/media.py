@@ -118,3 +118,122 @@ def finalize_mp4(
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
         shutil.copy2(upscaled_video, final_output)
+
+
+def get_video_duration(video_path: Path) -> float:
+    cmd = [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        str(video_path),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        return max(0.0, float((res.stdout or "0").strip()))
+    except ValueError:
+        return 0.0
+
+
+def trim_preview_clip(input_path: Path, out_path: Path, seconds: float = 3.0) -> Path:
+    """Trim first N seconds for instant low-cost quality preview."""
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-loglevel",
+        "error",
+        "-i",
+        str(input_path),
+        "-t",
+        f"{seconds:.2f}",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "12",
+        "-preset",
+        "fast",
+        "-c:a",
+        "aac",
+        str(out_path),
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode == 0 and out_path.exists():
+        return out_path
+    return input_path
+
+
+def split_video_chunks(
+    input_path: Path,
+    chunks_dir: Path,
+    num_chunks: int = 4,
+    target_fps: str = "30",
+) -> list[Path]:
+    """Split video into exact-timestamp chunks for multi-GPU parallel upscaling."""
+    chunks_dir.mkdir(parents=True, exist_ok=True)
+    duration = get_video_duration(input_path)
+    if duration <= 0 or num_chunks <= 1:
+        return [input_path]
+
+    seg_len = duration / num_chunks
+    chunk_paths: list[Path] = []
+    vf_args = ["-vf", "fps=30"] if target_fps == "30" else []
+
+    for i in range(num_chunks):
+        start = i * seg_len
+        out_chunk = chunks_dir / f"chunk_{i:02d}.mp4"
+        cmd = [
+            "ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-ss",
+            f"{start:.3f}",
+            "-i",
+            str(input_path),
+        ]
+        if i < num_chunks - 1:
+            cmd.extend(["-t", f"{seg_len:.3f}"])
+        cmd.extend([
+            *vf_args,
+            "-c:v",
+            "libx264",
+            "-crf",
+            "12",
+            "-preset",
+            "fast",
+            "-an",
+            str(out_chunk),
+        ])
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode == 0 and out_chunk.exists() and out_chunk.stat().st_size > 0:
+            chunk_paths.append(out_chunk)
+    return chunk_paths or [input_path]
+
+
+def concat_video_chunks(chunk_outputs: list[Path], merged_path: Path) -> Path:
+    """Losslessly concatenate upscaled MP4 chunks in order."""
+    list_file = merged_path.parent / "concat_list.txt"
+    lines = [f"file '{p.as_posix()}'" for p in chunk_outputs]
+    list_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-loglevel",
+        "error",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        str(list_file),
+        "-c",
+        "copy",
+        str(merged_path),
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0 or not merged_path.exists():
+        raise RuntimeError(f"FFmpeg concat failed: {proc.stderr[-300:]}")
+    return merged_path

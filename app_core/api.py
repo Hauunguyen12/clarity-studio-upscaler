@@ -51,6 +51,8 @@ def create_web_app(
         vae_tiling: bool = Form(True),
         uniform_batch_size: bool = Form(True),
         keep_audio: bool = Form(True),
+        preview_only: bool = Form(False),
+        deband: bool = Form(False),
         x_app_password: str | None = Header(default=None),
     ):
         _check_auth(x_app_password)
@@ -104,6 +106,8 @@ def create_web_app(
             vae_tiling=vae_tiling,
             uniform_batch_size=uniform_batch_size,
             keep_audio=keep_audio,
+            preview_only=preview_only,
+            deband=deband,
         )
         print(f"[API] Spawned job_id={job_id} call={call_obj}")
         return {"job_id": job_id}

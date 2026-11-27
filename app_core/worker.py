@@ -8,7 +8,7 @@ from typing import Callable
 
 from .config import MODELS_DIR, SEEDVR2_DIR
 from .jobs import write_status
-from .media import finalize_mp4, find_upscaled_file, prepare_input_fps
+from .media import finalize_mp4, find_upscaled_file, prepare_input_fps, trim_preview_clip
 from .quality import evaluate_quality
 from .telemetry import log_job_event
 
@@ -45,6 +45,7 @@ def run_upscale_job(
     vae_tiling: bool = True,
     uniform_batch_size: bool = True,
     keep_audio: bool = True,
+    preview_only: bool = False,
     commit_jobs_fn: Callable[[], None] | None = None,
     commit_models_fn: Callable[[], None] | None = None,
 ) -> None:
@@ -63,6 +64,13 @@ def run_upscale_job(
     proc: subprocess.Popen | None = None
     try:
         shutil.copy2(vol_input, local_input)
+        if preview_only:
+            write_status(
+                job_dir,
+                {"status": "processing", "progress": 12, "message": "Đang cắt 3 giây đầu để xem thử..."},
+                commit_fn=commit_jobs_fn,
+            )
+            local_input = trim_preview_clip(local_input, work_dir / "preview_3s.mp4", seconds=3.0)
 
         if target_fps == "30":
             write_status(
