@@ -631,23 +631,13 @@
           <div>
             <div class="section-label">1. Kiểu làm nét</div>
             <div class="presets">
-              <button type="button" class="preset-btn active" data-preset="fast_gan">
-                <span class="preset-ico">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                </span>
-                <div>
-                  <div class="preset-title">Siêu tốc AI 1080p (~12–20s • 4 GPU)</div>
-                  <div class="preset-sub">Chia đoạn chạy song song 4 GPU L4 + Swap 30 FPS.</div>
-                </div>
-              </button>
-
-              <button type="button" class="preset-btn" data-preset="auto">
+              <button type="button" class="preset-btn active" data-preset="auto">
                 <span class="preset-ico">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
                 </span>
                 <div>
-                  <div class="preset-title">AI Tự chọn thông minh (Auto Router)</div>
-                  <div class="preset-sub">Tự chấm độ mờ gốc để chọn Siêu tốc hay Pro SeedVR2.</div>
+                  <div class="preset-title">AI Tự động (Khuyên dùng)</div>
+                  <div class="preset-sub">Tự chọn Siêu tốc 4 GPU (~15s) hoặc Pro theo độ mờ.</div>
                 </div>
               </button>
 
@@ -656,18 +646,8 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
                 </span>
                 <div>
-                  <div class="preset-title">Swap 30 FPS + Nét nhanh (CPU ~0đ)</div>
-                  <div class="preset-sub">Chuyển 60fps → 30fps + kéo nét tức thì trên CPU.</div>
-                </div>
-              </button>
-
-              <button type="button" class="preset-btn" data-preset="natural">
-                <span class="preset-ico">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
-                </span>
-                <div>
-                  <div class="preset-title">Pro — SeedVR2 L40S (Video mờ nặng)</div>
-                  <div class="preset-sub">AI Diffusion phục hồi chi tiết sâu (~10 phút).</div>
+                  <div class="preset-title">Siêu nhẹ ~0đ (Swap 30 FPS)</div>
+                  <div class="preset-sub">Hạ 60→30fps + kéo nét CPU tức thì, gần như miễn phí.</div>
                 </div>
               </button>
             </div>
@@ -785,8 +765,16 @@
   <div id="advModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Cài đặt nâng cao</h3>
+        <h3>Cài đặt nâng cao &amp; Chế độ thủ công</h3>
         <button id="closeAdvBtn" type="button" class="btn btn-ghost">Đóng</button>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label for="engineOverride">Ép chế độ chạy thủ công (tách riêng khỏi màn hình chính)</label>
+        <select id="engineOverride">
+          <option value="" selected>Theo nút đang chọn ở màn hình chính</option>
+          <option value="fast_gan">Ép chạy Siêu tốc AI 4 GPU (RealESRGAN x2)</option>
+          <option value="seedvr2">Ép chạy Pro — SeedVR2 L40S (Cứu video mờ nặng)</option>
+        </select>
       </div>
       <div class="adv-grid">
         <div>
@@ -945,7 +933,7 @@
     let originalObjectUrl = null;
     let pollTimer = null;
     let currentJobId = null;
-    let selectedEngine = "fast_gan";
+    let selectedEngine = "auto";
 
     const PRESETS = {
       fast_gan: {
@@ -1017,12 +1005,26 @@
     closeHistoryBtn.addEventListener("click", () => historyModal.classList.add("hidden"));
     historyModal.addEventListener("click", (e) => { if (e.target === historyModal) historyModal.classList.add("hidden"); });
 
+    const engineOverride = document.getElementById("engineOverride");
+    engineOverride.addEventListener("change", () => {
+      if (engineOverride.value) {
+        selectedEngine = engineOverride.value;
+        openAdvBtn.textContent = engineOverride.value === "seedvr2" ? "Cài đặt (Pro)" : "Cài đặt (4 GPU)";
+      } else {
+        const activeBtn = document.querySelector(".preset-btn.active");
+        selectedEngine = activeBtn ? PRESETS[activeBtn.dataset.preset].engine : "auto";
+        openAdvBtn.textContent = "Cài đặt nâng cao";
+      }
+    });
+
     document.querySelectorAll(".preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const p = PRESETS[btn.dataset.preset];
         selectedEngine = p.engine;
+        engineOverride.value = "";
+        openAdvBtn.textContent = "Cài đặt nâng cao";
         document.getElementById("fpsSelect").value = p.fps;
         document.getElementById("modelSelect").value = p.model;
         document.getElementById("resSelect").value = p.res;
