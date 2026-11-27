@@ -28,7 +28,10 @@ def create_web_app(
 
     @api.get("/", response_class=HTMLResponse)
     async def index():
-        return ui_html_path.read_text(encoding="utf-8")
+        return HTMLResponse(
+            content=ui_html_path.read_text(encoding="utf-8"),
+            headers={"Cache-Control": "no-store"},
+        )
 
     @api.post("/api/auth")
     async def auth(x_app_password: str | None = Header(default=None)):
