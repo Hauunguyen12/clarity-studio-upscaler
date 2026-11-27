@@ -173,6 +173,38 @@
 
     .sidebar-bottom {
       flex-shrink: 0;
+    }
+
+    /* Hover tooltip: appears smoothly after resting ~1.5s on an option */
+    [data-tip] { position: relative; }
+    [data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 60;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #141722;
+      border: 1px solid rgba(108, 124, 255, 0.45);
+      color: var(--text);
+      font-size: 0.74rem;
+      line-height: 1.4;
+      font-weight: 400;
+      text-align: left;
+      white-space: normal;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.18s ease 0s, visibility 0s linear 0.18s;
+    }
+    [data-tip]:hover::after {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.18s ease 1.5s, visibility 0s linear 1.5s;
+    }
       padding-top: 10px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -619,7 +651,7 @@
       </div>
       <div class="topbar-right">
         <button id="openHistoryBtn" type="button" class="btn btn-ghost hidden">Lịch sử (<span id="historyCount">0</span>)</button>
-        <button id="openAdvBtn" type="button" class="btn btn-ghost">Tùy chỉnh thêm</button>
+        <button id="openAdvBtn" type="button" class="btn btn-ghost" title="Mở bảng chỉnh tay: ép chạy nhanh/kỹ, chọn độ nét 2K/4K, chỉnh màu và chống sọc TikTok.">Tùy chỉnh thêm</button>
         <button id="logoutBtn" type="button" class="btn btn-ghost">Đổi mật khẩu</button>
       </div>
     </header>
@@ -631,7 +663,7 @@
           <div>
             <div class="section-label">1. Bạn muốn làm nét kiểu nào?</div>
             <div class="presets">
-              <button type="button" class="preset-btn active" data-preset="auto">
+              <button type="button" class="preset-btn active" data-preset="auto" data-tip="Video thường (480p → 1080p): ~180–250đ/video 30s (~12–20s xong). Chỉ khi video quá mờ nát mới tự chuyển sang chế độ kỹ (~3.000–10.000đ)." title="Video thường: ~180–250đ/video 30s (~12–20s). Video mờ nát mới dùng chế độ kỹ.">
                 <span class="preset-ico">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
                 </span>
@@ -641,7 +673,7 @@
                 </div>
               </button>
 
-              <button type="button" class="preset-btn" data-preset="swap_30fps">
+              <button type="button" class="preset-btn" data-preset="swap_30fps" data-tip="Hợp cho Seedance, Dreamina, Kling đã nét sẵn: hạ 60→30 hình/giây + kéo nét nhẹ trong ~5–10s. Gần như 0đ (~10–30đ/video 30s)." title="Hợp cho Seedance, Dreamina, Kling đã nét sẵn: ~10–30đ/video 30s, ~5–10s xong.">
                 <span class="preset-ico">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
                 </span>
@@ -663,7 +695,7 @@
             <div id="videoMeta" class="meta-bar hidden"></div>
           </div>
 
-          <div class="compact-row">
+          <div class="compact-row" data-tip="Mẹo: Video tải từ AI (Seedance, Dreamina...) nên chọn Chuẩn 30 hình/giây để giảm 50% chi phí mà vẫn mượt.">
             <div>
               <label for="fpsSelect">Độ mượt chuyển động</label>
               <select id="fpsSelect">
@@ -676,11 +708,10 @@
               <span>Giữ tiếng gốc</span>
             </label>
           </div>
-          <label class="checkbox-pill" style="margin-top:-4px;">
+          <label class="checkbox-pill" style="margin-top:-4px;" data-tip="Chỉ chạy thử 3 giây đầu (~5s xong, gần như 0đ) để bạn xem ưng mắt rồi mới làm cả video." title="Chỉ chạy thử 3 giây đầu (~5s xong, gần như 0đ).">
             <input id="previewOnly" type="checkbox" />
-            <span>⚡ Làm thử 3 giây đầu (xem ưng mới làm cả video)</span>
+            <span>⚡ Làm thử 3 giây đầu (xem ưng mới làm)</span>
           </label>
-          <div class="hint" style="margin-top:-6px;">Mẹo: Video tải từ AI (Dreamina...) nên chọn <strong>30 hình/giây</strong> để tiết kiệm một nửa chi phí.</div>
         </div>
 
         <!-- Pinned CTA always visible on 16:9 -->
