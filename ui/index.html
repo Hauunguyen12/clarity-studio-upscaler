@@ -619,7 +619,7 @@
       </div>
       <div class="topbar-right">
         <button id="openHistoryBtn" type="button" class="btn btn-ghost hidden">Lịch sử (<span id="historyCount">0</span>)</button>
-        <button id="openAdvBtn" type="button" class="btn btn-ghost">Cài đặt nâng cao</button>
+        <button id="openAdvBtn" type="button" class="btn btn-ghost">Tùy chỉnh thêm</button>
         <button id="logoutBtn" type="button" class="btn btn-ghost">Đổi mật khẩu</button>
       </div>
     </header>
@@ -629,15 +629,15 @@
       <aside class="sidebar">
         <div class="sidebar-top">
           <div>
-            <div class="section-label">1. Kiểu làm nét</div>
+            <div class="section-label">1. Bạn muốn làm nét kiểu nào?</div>
             <div class="presets">
               <button type="button" class="preset-btn active" data-preset="auto">
                 <span class="preset-ico">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
                 </span>
                 <div>
-                  <div class="preset-title">AI Tự động (Khuyên dùng)</div>
-                  <div class="preset-sub">Tự chọn Siêu tốc 4 GPU (~15s) hoặc Pro theo độ mờ.</div>
+                  <div class="preset-title">Làm nét đẹp tự động (Khuyên dùng)</div>
+                  <div class="preset-sub">Máy tự chọn cách nhanh, sắc nét và tiết kiệm nhất.</div>
                 </div>
               </button>
 
@@ -646,8 +646,8 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
                 </span>
                 <div>
-                  <div class="preset-title">Siêu nhẹ ~0đ (Swap 30 FPS)</div>
-                  <div class="preset-sub">Hạ 60→30fps + kéo nét CPU tức thì, gần như miễn phí.</div>
+                  <div class="preset-title">Chỉ làm gọn nhẹ cho video đã rõ</div>
+                  <div class="preset-sub">Giảm nặng file và tăng nét nhẹ, xong ngay và rất rẻ.</div>
                 </div>
               </button>
             </div>
@@ -665,10 +665,10 @@
 
           <div class="compact-row">
             <div>
-              <label for="fpsSelect">Chế độ FPS</label>
+              <label for="fpsSelect">Độ mượt chuyển động</label>
               <select id="fpsSelect">
-                <option value="30" selected>Swap sang 30 FPS (-50% phí)</option>
-                <option value="original">Giữ nguyên 60 FPS gốc</option>
+                <option value="30" selected>Chuẩn 30 hình/giây (Rẻ hơn 50%)</option>
+                <option value="original">Giữ nguyên độ mượt gốc (60 hình/giây)</option>
               </select>
             </div>
             <label class="checkbox-pill" style="margin-bottom:0;">
@@ -678,9 +678,9 @@
           </div>
           <label class="checkbox-pill" style="margin-top:-4px;">
             <input id="previewOnly" type="checkbox" />
-            <span>⚡ Xem thử 3 giây đầu (tiết kiệm phí)</span>
+            <span>⚡ Làm thử 3 giây đầu (xem ưng mới làm cả video)</span>
           </label>
-          <div class="hint" style="margin-top:-6px;">Mẹo: Video Dreamina 60fps chọn <strong>30 fps</strong> sẽ rẻ hơn một nửa.</div>
+          <div class="hint" style="margin-top:-6px;">Mẹo: Video tải từ AI (Dreamina...) nên chọn <strong>30 hình/giây</strong> để tiết kiệm một nửa chi phí.</div>
         </div>
 
         <!-- Pinned CTA always visible on 16:9 -->
@@ -765,76 +765,46 @@
   <div id="advModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Cài đặt nâng cao &amp; Chế độ thủ công</h3>
+        <h3>Tùy chỉnh thêm (Chỉ sửa khi cần)</h3>
         <button id="closeAdvBtn" type="button" class="btn btn-ghost">Đóng</button>
       </div>
       <div style="margin-bottom:12px;">
-        <label for="engineOverride">Ép chế độ chạy thủ công (tách riêng khỏi màn hình chính)</label>
+        <label for="engineOverride">Nếu tự động chưa ưng, bạn muốn ép máy chạy kiểu nào?</label>
         <select id="engineOverride">
-          <option value="" selected>Theo nút đang chọn ở màn hình chính</option>
-          <option value="fast_gan">Ép chạy Siêu tốc AI 4 GPU (RealESRGAN x2)</option>
-          <option value="seedvr2">Ép chạy Pro — SeedVR2 L40S (Cứu video mờ nặng)</option>
+          <option value="" selected>Để máy tự chọn thông minh (Mặc định)</option>
+          <option value="fast_gan">Luôn chạy nhanh (~15 giây, hợp video đã khá rõ)</option>
+          <option value="seedvr2">Luôn chạy kỹ nhất (cứu video quá mờ, chờ lâu hơn)</option>
         </select>
       </div>
       <div class="adv-grid">
         <div>
-          <label for="modelSelect">Độ kỹ của AI</label>
-          <select id="modelSelect">
-            <option value="seedvr2_ema_3b_fp16.safetensors" selected>Bản chuẩn (Nét nhất)</option>
-            <option value="seedvr2_ema_3b_fp8_e4m3fn.safetensors">Bản nhẹ (Chạy nhanh)</option>
-          </select>
-        </div>
-        <div>
-          <label for="resSelect">Chất lượng xuất ra</label>
+          <label for="resSelect">Độ nét đầu ra</label>
           <select id="resSelect">
-            <option value="1080" selected>Full HD (1080p)</option>
-            <option value="720">HD (720p - Test nhanh)</option>
-            <option value="1440">2K (1440p - Nặng)</option>
-            <option value="2160">4K (2160p - Siêu nét)</option>
+            <option value="1080" selected>Full HD (1080p - Chuẩn đẹp nhất)</option>
+            <option value="720">HD (720p - Xem thử nhanh)</option>
+            <option value="1440">Siêu nét 2K (1440p - Tốn phí hơn)</option>
+            <option value="2160">Cực nét 4K (2160p - Tốn gấp 3–4 lần)</option>
           </select>
         </div>
         <div>
-          <label for="batchSelect">Số ảnh xử lý 1 lượt</label>
-          <select id="batchSelect">
-            <option value="5">5 ảnh (Chậm nhất)</option>
-            <option value="9">9 ảnh (Vừa)</option>
-            <option value="13">13 ảnh (Nhanh)</option>
-            <option value="21" selected>21 ảnh (Rất nhanh — Khuyên dùng)</option>
-          </select>
-        </div>
-        <div>
-          <label for="temporalOverlap">Độ mượt nối cảnh</label>
-          <select id="temporalOverlap">
-            <option value="0">Tắt (0)</option>
-            <option value="2" selected>Vừa (2 - Chống nháy)</option>
-            <option value="3">Cao (3 - Rất mượt)</option>
-          </select>
-        </div>
-        <div>
-          <label for="colorCorrection">Giữ màu gốc</label>
+          <label for="colorCorrection">Giữ màu sắc</label>
           <select id="colorCorrection">
-            <option value="lab" selected>Tự nhiên (Khuyên dùng)</option>
-            <option value="wavelet">Cân bằng sóng</option>
-            <option value="wavelet_adaptive">Thích ứng</option>
-            <option value="hsv">Theo hệ màu HSV</option>
-            <option value="adain">Theo độ tương phản</option>
+            <option value="lab" selected>Giữ đúng màu tự nhiên (Khuyên dùng)</option>
+            <option value="wavelet">Tươi sáng hơn một chút</option>
+            <option value="adain">Cân bằng sáng tối tự động</option>
             <option value="none">Không chỉnh màu</option>
           </select>
         </div>
-        <div>
-          <label for="seedInput">Mã ngẫu nhiên (Seed)</label>
-          <input id="seedInput" type="number" value="42" min="0" />
-        </div>
       </div>
       <div style="margin-top:12px;">
-        <label for="inputNoise">Mức khử nhiễu đầu vào (cho video quá mờ)</label>
+        <label for="inputNoise">Mức làm mịn hạt nhiễu (cho video quay tối bị hột)</label>
         <div class="range-wrap">
           <input id="inputNoise" type="range" min="0" max="0.5" step="0.05" value="0" />
           <span id="inputNoiseVal" class="range-val">0.00</span>
         </div>
       </div>
       <div style="margin-top:10px;">
-        <label for="latentNoise">Mức AI vẽ thêm chi tiết (cao quá dễ khác gốc)</label>
+        <label for="latentNoise">Mức AI tự vẽ thêm chi tiết (kéo cao dễ bị khác mặt gốc)</label>
         <div class="range-wrap">
           <input id="latentNoise" type="range" min="0" max="0.5" step="0.05" value="0" />
           <span id="latentNoiseVal" class="range-val">0.00</span>
@@ -842,16 +812,12 @@
       </div>
       <div style="display:flex; gap:14px; margin-top:14px; flex-wrap:wrap;">
         <label class="checkbox-pill" style="flex:1;">
-          <input id="vaeTiling" type="checkbox" />
-          <span>Chia nhỏ khung hình (chỉ bật nếu thiếu VRAM)</span>
-        </label>
-        <label class="checkbox-pill" style="flex:1;">
-          <input id="uniformBatch" type="checkbox" checked />
-          <span>Giữ đều tốc độ batch</span>
-        </label>
-        <label class="checkbox-pill" style="flex:1;">
           <input id="debandCheck" type="checkbox" />
-          <span>Khử sọc nén TikTok (Deband)</span>
+          <span>Chống sọc màu khi đăng TikTok</span>
+        </label>
+        <label class="checkbox-pill" style="flex:1;">
+          <input id="vaeTiling" type="checkbox" />
+          <span>Xử lý từng mảnh nhỏ (bật nếu video bị lỗi bộ nhớ)</span>
         </label>
       </div>
     </div>
@@ -1009,11 +975,11 @@
     engineOverride.addEventListener("change", () => {
       if (engineOverride.value) {
         selectedEngine = engineOverride.value;
-        openAdvBtn.textContent = engineOverride.value === "seedvr2" ? "Cài đặt (Pro)" : "Cài đặt (4 GPU)";
+        openAdvBtn.textContent = engineOverride.value === "seedvr2" ? "Tùy chỉnh (Chạy kỹ)" : "Tùy chỉnh (Chạy nhanh)";
       } else {
         const activeBtn = document.querySelector(".preset-btn.active");
         selectedEngine = activeBtn ? PRESETS[activeBtn.dataset.preset].engine : "auto";
-        openAdvBtn.textContent = "Cài đặt nâng cao";
+        openAdvBtn.textContent = "Tùy chỉnh thêm";
       }
     });
 
@@ -1024,12 +990,9 @@
         const p = PRESETS[btn.dataset.preset];
         selectedEngine = p.engine;
         engineOverride.value = "";
-        openAdvBtn.textContent = "Cài đặt nâng cao";
+        openAdvBtn.textContent = "Tùy chỉnh thêm";
         document.getElementById("fpsSelect").value = p.fps;
-        document.getElementById("modelSelect").value = p.model;
         document.getElementById("resSelect").value = p.res;
-        document.getElementById("batchSelect").value = p.batch;
-        document.getElementById("temporalOverlap").value = p.overlap;
         document.getElementById("colorCorrection").value = p.color;
         inputNoise.value = p.inputNoise;
         inputNoiseVal.textContent = Number(p.inputNoise).toFixed(2);
@@ -1342,17 +1305,17 @@
       const form = new FormData();
       form.append("file", selectedFile);
       form.append("engine", selectedEngine);
-      form.append("dit_model", document.getElementById("modelSelect").value);
+      form.append("dit_model", "seedvr2_ema_3b_fp16.safetensors");
       form.append("resolution", document.getElementById("resSelect").value);
-      form.append("batch_size", document.getElementById("batchSelect").value);
-      form.append("temporal_overlap", document.getElementById("temporalOverlap").value);
+      form.append("batch_size", "21");
+      form.append("temporal_overlap", "2");
       form.append("color_correction", document.getElementById("colorCorrection").value);
-      form.append("seed", document.getElementById("seedInput").value || "42");
+      form.append("seed", "42");
       form.append("input_noise_scale", inputNoise.value);
       form.append("latent_noise_scale", latentNoise.value);
       form.append("target_fps", document.getElementById("fpsSelect").value);
       form.append("vae_tiling", document.getElementById("vaeTiling").checked ? "true" : "false");
-      form.append("uniform_batch_size", document.getElementById("uniformBatch").checked ? "true" : "false");
+      form.append("uniform_batch_size", "true");
       form.append("keep_audio", document.getElementById("keepAudio").checked ? "true" : "false");
       form.append("preview_only", document.getElementById("previewOnly").checked ? "true" : "false");
       form.append("deband", document.getElementById("debandCheck").checked ? "true" : "false");
