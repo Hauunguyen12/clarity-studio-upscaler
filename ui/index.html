@@ -165,7 +165,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       min-height: 0;
       overflow: visible;
     }
@@ -173,11 +173,16 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      min-height: 110px;
+      min-height: 120px;
     }
 
     .sidebar-bottom {
       flex-shrink: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     /* Hover tooltip: appears smoothly after resting ~1.5s on an option */
@@ -209,12 +214,6 @@
       opacity: 1;
       visibility: visible;
       transition: opacity 0.18s ease 1.5s, visibility 0s linear 1.5s;
-    }
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
     .section-label {
@@ -671,33 +670,29 @@
       <!-- Left Sidebar (Fits 100% without hiding CTA) -->
       <aside class="sidebar">
         <div class="sidebar-top">
-          <div>
-            <div class="section-label">1. Bạn muốn làm nét kiểu nào?</div>
-            <div class="presets">
-              <button type="button" class="preset-btn active" data-preset="auto" data-tip="Video thường (480p → 1080p): ~180–250đ/video 30s (~12–20s xong). Chỉ khi video quá mờ nát mới tự chuyển sang chế độ kỹ (~3.000–10.000đ).">
-                <span class="preset-ico">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-                </span>
-                <div>
-                  <div class="preset-title">Làm nét tự động (Khuyên dùng)</div>
-                  <div class="preset-sub">Nhanh, sắc nét, tiết kiệm nhất.</div>
-                </div>
-              </button>
+          <div class="presets">
+            <button type="button" class="preset-btn active" data-preset="auto" data-tip="Video thường (480p → 1080p): ~180–250đ/video 30s (~12–20s xong). Chỉ khi video quá mờ nát mới tự chuyển sang chế độ kỹ (~3.000–10.000đ).">
+              <span class="preset-ico">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </span>
+              <div>
+                <div class="preset-title">Làm nét tự động (Khuyên dùng)</div>
+                <div class="preset-sub">Nhanh, sắc nét, tiết kiệm nhất.</div>
+              </div>
+            </button>
 
-              <button type="button" class="preset-btn" data-preset="swap_30fps" data-tip="Hợp cho Seedance, Dreamina, Kling đã nét sẵn: hạ 60→30 hình/giây + kéo nét nhẹ trong ~5–10s. Gần như 0đ (~10–30đ/video 30s).">
-                <span class="preset-ico">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-                </span>
-                <div>
-                  <div class="preset-title">Chỉ làm gọn nhẹ cho video đã rõ</div>
-                  <div class="preset-sub">Giảm nặng file, tăng nét nhẹ ~0đ.</div>
-                </div>
-              </button>
-            </div>
+            <button type="button" class="preset-btn" data-preset="swap_30fps" data-tip="Hợp cho Seedance, Dreamina, Kling đã nét sẵn: hạ 60→30 hình/giây + kéo nét nhẹ trong ~5–10s. Gần như 0đ (~10–30đ/video 30s).">
+              <span class="preset-ico">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              </span>
+              <div>
+                <div class="preset-title">Chỉ làm gọn nhẹ cho video đã rõ</div>
+                <div class="preset-sub">Giảm nặng file, tăng nét nhẹ ~0đ.</div>
+              </div>
+            </button>
           </div>
 
           <div class="dropzone-wrap">
-            <div class="section-label">2. Chọn video của bạn</div>
             <div id="dropzone" class="dropzone">
               <input id="fileInput" type="file" accept="video/*" class="hidden" />
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted); margin-bottom:2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
